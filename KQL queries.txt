@@ -1,0 +1,25 @@
+IOTReading
+| where Temperature > 35
+| project SensorId, Temperature, Humidity, Timestamp
+
+
+IOTReading
+| summarize AverageTemperature = avg(Temperature) by SensorId
+| order by AverageTemperature desc
+
+IOTReading
+| summarize AverageHumidity = avg(Humidity)
+
+IOTReading
+| summarize AverageTemperature = avg(Temperature)
+
+IOTReading
+| summarize arg_max(Timestamp, *) by SensorId
+
+IOTReading
+| summarize AvgHumidity = avg(Humidity) by SensorId
+| render barchart
+
+IOTReading
+| summarize TotalReadings = count() by SensorId
+| render piechart
